@@ -21,7 +21,7 @@
     <meta property="og:image" content="https://omegaflop.example/preview.png" data-8b-placeholder="og-image">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon"
-        href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%2315051F'%2F%3E%3Ctext%20x%3D'32'%20y%3D'46'%20font-family%3D'Arial%2CHelvetica%2Csans-serif'%20font-size%3D'42'%20font-weight%3D'700'%20text-anchor%3D'middle'%20fill%3D'%2396DF04'%3E%CE%A9%3C%2Ftext%3E%3C%2Fsvg%3E"
+        href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%230A0A0E'%2F%3E%3Ctext%20x%3D'32'%20y%3D'46'%20font-family%3D'Arial%2CHelvetica%2Csans-serif'%20font-size%3D'42'%20font-weight%3D'700'%20text-anchor%3D'middle'%20fill%3D'%2396DF04'%3E%CE%A9%3C%2Ftext%3E%3C%2Fsvg%3E"
         data-8b-placeholder="favicon">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" href="https://fonts.gstatic.com/s/hostgrotesk/v5/co3BmWBnlCJ3U42vbbfdwMjZpFjm.woff2" as="font"
@@ -113,17 +113,20 @@
     <style data-8b-part="tokens">
         @layer tokens {
             :root {
-                /* Omegaflop palette: deep violet ground, electric lime accents, crisp light text */
-                --color-1: #15051F;
+                /* Omegaflop palette: glossy premium-dark ground, electric lime accents, crisp light text */
+                --color-1: #0a0a0e;
                 --color-2: #ffffff;
-                --color-3: #1e092c;
+                --color-3: #131319;
                 --color-4: #96df04;
                 --color-5: #b8b0c4;
-                --color-6: #2e1642;
-                --color-7: #240b36;
+                --color-6: #262630;
+                --color-7: #0f0f14;
                 --accent-hi: #d9f505;
                 --accent-deep: #63c201;
                 --text-soft: #e2e4e6;
+                /* Glossy dark sheens: a lit top edge that fades out, laid over any surface color */
+                --gloss-sheen: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .012) 34%, rgba(255, 255, 255, 0) 62%);
+                --gloss-page: radial-gradient(90% 55% at 50% -10%, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0) 62%), radial-gradient(70% 45% at 92% 2%, rgba(150, 223, 4, .05), rgba(150, 223, 4, 0) 65%), linear-gradient(180deg, #0d0d13 0%, #08080b 55%, #0b0b10 100%);
                 --font-1: "Host Grotesk", "Host Grotesk Fallback", Arial, sans-serif;
                 --font-2: "Source Serif 4", Georgia, serif;
                 --space-1: clamp(20px, 4.4vw, 64px);
@@ -156,7 +159,8 @@
 
             body {
                 margin: 0;
-                background: var(--color-1);
+                background: var(--gloss-page);
+                background-attachment: fixed;
                 color: var(--color-2);
                 font-family: var(--font-1);
                 font-size: 17px;
@@ -602,7 +606,7 @@
                 flex-direction: column;
                 gap: 32px;
                 padding: 88px var(--space-1) 40px;
-                background: var(--color-1);
+                background: var(--gloss-sheen), var(--color-1);
                 overflow-y: auto;
             }
 
@@ -663,7 +667,7 @@
                 top: 0;
                 height: 100svh;
                 overflow: hidden;
-                background: var(--color-1);
+                background: var(--gloss-sheen), var(--color-1);
             }
 
             #opening .opening__photo {
@@ -897,7 +901,7 @@
         @layer sections {
             #practice {
                 position: relative;
-                background: var(--color-3);
+                background: var(--gloss-sheen), var(--color-3);
             }
 
             #practice .practice__intro {
@@ -938,7 +942,7 @@
                 column-gap: 32px;
                 min-height: 100svh;
                 padding: 88px var(--space-1) max(44px, 12svh);
-                background: var(--color-3);
+                background: var(--gloss-sheen), var(--color-3);
                 overflow: hidden;
             }
 
@@ -1247,7 +1251,7 @@
                 margin-bottom: -1px;
                 padding: 22px 22px 24px;
                 border: 1px solid var(--color-6);
-                background: var(--color-1);
+                background: var(--gloss-sheen), var(--color-7);
             }
 
             #principles .promise:nth-child(odd) {
@@ -1490,7 +1494,7 @@
     <style data-8b-part="section:people">
         @layer sections {
             #people {
-                background: var(--color-7);
+                background: var(--gloss-sheen), var(--color-7);
             }
 
             #people .people__hold {
@@ -1734,7 +1738,7 @@
                 grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
                 gap: 48px 6vw;
                 padding: var(--space-2) var(--space-1);
-                background: var(--color-7);
+                background: var(--gloss-sheen), var(--color-7);
             }
 
             #faq .faq__side {
@@ -1929,7 +1933,7 @@
                 display: grid;
                 gap: 28px;
                 padding: 44px var(--space-1) 40px;
-                background: var(--color-7);
+                background: var(--gloss-sheen), var(--color-7);
                 border-top: 1px solid var(--color-6);
             }
 
